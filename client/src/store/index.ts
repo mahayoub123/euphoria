@@ -4,8 +4,11 @@ import auth from "./authSlice";
 import lang from "./langSlice";
 import { translations, TranslationKey } from "../i18n/translations";
 import password from "./passwordSlice";
+import homeReducer from "./homeSlice";
 
-export const store = configureStore({ reducer: { auth, lang, password } });
+export const store = configureStore({
+  reducer: { auth, lang, password, home: homeReducer },
+});
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

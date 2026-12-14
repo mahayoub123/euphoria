@@ -53,6 +53,20 @@ const en = {
   resetSuccess: "Your password has been reset. You can now log in.",
   "err.password_mismatch": "New password and confirm new password do not match",
   "err.invalid_token": "This reset link is invalid or has expired.",
+
+  // ---- Homepage ----
+  "nav.shop": "Shop",
+  "nav.men": "Men",
+  "nav.women": "Women",
+  "nav.combos": "Combos",
+  "nav.joggers": "Joggers",
+  "nav.search": "Search",
+  "nav.wishlist": "Wishlist",
+  "nav.account": "Account",
+  "nav.cart": "Cart",
+  "home.loading": "Loading...",
+  "home.error": "Something went wrong. Please try again.",
+  "home.retry": "Retry",
 };
 
 const de: typeof en = {
@@ -110,6 +124,20 @@ const de: typeof en = {
   "err.password_mismatch":
     "Neues Passwort und Bestätigung stimmen nicht überein.",
   "err.invalid_token": "Dieser Link ist ungültig oder abgelaufen.",
+
+  // ---- Homepage ----
+  "nav.shop": "Shop",
+  "nav.men": "Herren",
+  "nav.women": "Damen",
+  "nav.combos": "Kombis",
+  "nav.joggers": "Jogger",
+  "nav.search": "Suchen",
+  "nav.wishlist": "Wunschliste",
+  "nav.account": "Konto",
+  "nav.cart": "Warenkorb",
+  "home.loading": "Wird geladen...",
+  "home.error": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  "home.retry": "Erneut versuchen",
 };
 
 export type TranslationKey = keyof typeof en;

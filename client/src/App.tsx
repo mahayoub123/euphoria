@@ -1,8 +1,10 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import Home from "./pages/Home";
 import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
 import RegisterPage from "./pages/RegisterPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
+
 export default function App() {
   return (
     <Routes>
@@ -11,6 +13,7 @@ export default function App() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
+      <Route path="/" element={<Home />} />
     </Routes>
   );
 }

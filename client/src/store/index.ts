@@ -5,9 +5,21 @@ import lang from "./langSlice";
 import { translations, TranslationKey } from "../i18n/translations";
 import password from "./passwordSlice";
 import homeReducer from "./homeSlice";
-
+import modelsReducer from "./modelsSlice";
+import zoneReducer from "./zoneSlice";
+import menReducer from "./menSlice";
+import womenReducer from "./womenSlice";
 export const store = configureStore({
-  reducer: { auth, lang, password, home: homeReducer },
+  reducer: {
+    auth,
+    lang,
+    password,
+    home: homeReducer,
+    models: modelsReducer,
+    zone: zoneReducer,
+    men: menReducer,
+    women: womenReducer,
+  },
 });
 
 export type RootState = ReturnType<typeof store.getState>;

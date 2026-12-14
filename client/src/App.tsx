@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import ProductDetails from "./pages/ProductDetails";
 import Home from "./pages/Home";
 import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
@@ -14,6 +15,7 @@ export default function App() {
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
       <Route path="/" element={<Home />} />
+      <Route path="/product/:id" element={<ProductDetails />} />
     </Routes>
   );
 }

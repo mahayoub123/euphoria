@@ -67,6 +67,26 @@ const en = {
   "home.loading": "Loading...",
   "home.error": "Something went wrong. Please try again.",
   "home.retry": "Retry",
+
+  // ---- New Arrival ----
+  section: "New Arrival",
+  zone: "Big Saving Zone",
+  men: "Category For Men",
+  women: "Category For Women",
+  home: "Home",
+
+  // ---- Product Det`ails ----
+  notFound: "Product Not Found",
+  backToShop: "Back to Shop",
+  productDetails: "Product Details",
+  priceNotAvailable: "Price not available",
+  selectSize: "Select Size",
+  quantity: "Quantity",
+  productDescription: "Product Description",
+  buyNow: "Buy Now",
+  loginToPurchase: "Login to Purchase",
+  proceedToCheckout: "Proceed to checkout to complete your purchase.",
+  signInToPurchase: "You need to sign in to your account before purchasing.",
 };
 
 const de: typeof en = {
@@ -138,6 +158,27 @@ const de: typeof en = {
   "home.loading": "Wird geladen...",
   "home.error": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
   "home.retry": "Erneut versuchen",
+
+  // ---- New Arrival ----
+  section: "Neuheiten",
+  zone: "große Sparzone",
+  men: "Kategorie für Herren",
+  women: "Kategorie für Damen",
+  home: "Startseite",
+
+  // ---- Product Details ----
+  notFound: "Produkt nicht gefunden",
+  backToShop: "Zurück zum Shop",
+  productDetails: "Produktdetails",
+  priceNotAvailable: "Preis nicht verfügbar",
+  selectSize: "Größe auswählen",
+  quantity: "Menge",
+  buyNow: "Jetzt kaufen",
+  loginToPurchase: "Zum Kauf anmelden",
+  proceedToCheckout: "Zum Checkout gehen, um den Kauf abzuschließen.",
+  signInToPurchase:
+    "Sie müssen sich bei Ihrem Konto anmelden, bevor Sie kaufen.",
+  productDescription: "Produktbeschreibung",
 };
 
 export type TranslationKey = keyof typeof en;

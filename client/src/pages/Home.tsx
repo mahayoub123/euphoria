@@ -4,7 +4,12 @@ import HeroSlider from "../components/HeroSlider";
 import PromoCards from "../components/PromoCards";
 import { useAppDispatch, useAppSelector, useT } from "../store";
 import { fetchHome } from "../store/homeSlice";
-
+import Models from "../components/Models";
+import Zone from "../components/Zone";
+import type { TranslationKey } from "../i18n/translations";
+import Men from "../components/Men";
+import Women from "../components/Women";
+import Footer from "../components/Footer";
 export default function Home() {
   const { t, lang } = useT();
   const dispatch = useAppDispatch();
@@ -40,6 +45,11 @@ export default function Home() {
         <main>
           <HeroSlider slides={data.slides} />
           <PromoCards promos={data.promos} />
+          <Models />
+          <Zone />
+          <Men />
+          <Women />
+          <Footer />
         </main>
       )}
     </div>

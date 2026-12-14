@@ -7,6 +7,7 @@ import SocialButtons from "../components/SocialButtons";
 import TextField from "../components/TextField";
 import { useAppDispatch, useAppSelector, useT } from "../store";
 import { clearError, login } from "../store/authSlice";
+import signinHero from "../assets/signup.png";
 
 export default function SignInPage() {
   const { t } = useT();
@@ -21,7 +22,6 @@ export default function SignInPage() {
     dispatch(clearError());
   }, [dispatch]);
 
-  // بعد نجاح الدخول ينتقل المستخدم إلى الصفحة الرئيسية
   useEffect(() => {
     if (user) navigate("/home", { replace: true });
   }, [user, navigate]);
@@ -32,7 +32,7 @@ export default function SignInPage() {
   };
 
   return (
-    <AuthLayout>
+    <AuthLayout image={signinHero}>
       <h1 className="mb-8 text-2xl font-semibold">{t("signInTitle")}</h1>
       <SocialButtons />
       <form onSubmit={onSubmit} className="space-y-5" noValidate>

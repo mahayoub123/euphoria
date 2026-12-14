@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import Logo from "../assets/logo.png";
 import { useAppDispatch, useAppSelector, useT } from "../store";
 import { clearResults, searchProducts } from "../store/homeSlice";
-import { setLang } from "../store/langSlice"; // تحقق من اسم الـ action (انظر الملاحظة أدناه)
+import { setLang } from "../store/langSlice";
 import type { TranslationKey } from "../i18n/translations";
 
 const links: { to: string; key: TranslationKey }[] = [
@@ -46,9 +47,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-gray-100 bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        {/* Logo */}
         <Link to="/home" className="shrink-0">
-          {/* ضع شعار Euphoria في public/images/logo.png */}
+          <img src={Logo} alt="logo" />
           <img src="/images/logo.png" alt="Euphoria" className="h-8 w-auto" />
         </Link>
 

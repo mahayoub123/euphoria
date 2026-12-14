@@ -44,7 +44,11 @@ const hashToken = (token: string): string =>
 
 const app = express();
 
+// ==========================================
 // Middleware
+// ==========================================
+
+// CORS
 app.use(
   cors({
     origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -52,11 +56,16 @@ app.use(
   }),
 );
 
+// Body Parser
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// IMPORTANT:
+// Images are handled entirely by React + Vite.
+// Express does NOT serve images or static frontend assets.
+
 // ==========================================
-// Public Routes
+// Public API Routes
 // ==========================================
 
 app.use("/api/home", homeRoutes);
@@ -80,10 +89,9 @@ const fail = (res: Response, status: number, code: string) => {
 };
 
 // ==========================================
-// Authentication Routes
+// Authentication - Register
 // ==========================================
 
-// Register
 app.post("/api/auth/register", async (req: Request, res: Response) => {
   try {
     const { username, email, password, newsletter } = req.body ?? {};
@@ -137,7 +145,10 @@ app.post("/api/auth/register", async (req: Request, res: Response) => {
   }
 });
 
-// Login
+// ==========================================
+// Authentication - Login
+// ==========================================
+
 app.post("/api/auth/login", async (req: Request, res: Response) => {
   try {
     const { identifier, username, email, password } = req.body ?? {};
@@ -198,7 +209,7 @@ app.post("/api/auth/forgot-password", (req: Request, res: Response) => {
         expires: Date.now() + 60 * 60 * 1000,
       });
 
-      // Development only: print reset link
+      // Development only
       console.log(
         `Reset link: http://localhost:5173/reset-password?token=${token}`,
       );
@@ -246,7 +257,6 @@ app.post("/api/auth/reset-password", async (req: Request, res: Response) => {
 
     user.passwordHash = await bcrypt.hash(String(password), 10);
 
-    // Token can only be used once
     resetTokens.delete(key);
 
     return res.json({ ok: true });
@@ -265,6 +275,7 @@ app.get("/api/health", (_req: Request, res: Response) => {
   return res.json({
     status: "ok",
     message: "Euphoria server is running",
+    images: "handled-by-frontend",
   });
 });
 
@@ -304,6 +315,7 @@ app.listen(PORT, "0.0.0.0", () => {
   console.log("🚀 Euphoria Server Started");
   console.log(`🌐 Local: http://localhost:${PORT}`);
   console.log(`❤️ Health: http://localhost:${PORT}/api/health`);
+  console.log("🖼️ Images: Handled by React + Vite");
   console.log("------------------------------------");
 });
 

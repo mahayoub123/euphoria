@@ -2,10 +2,11 @@ import { FormEvent, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import AuthLayout from "../components/AuthLayout";
 import PasswordField from "../components/PasswordField";
-import { RESET_HERO_IMAGE } from "../config/images";
+import restImg from "../assets/reset.png";
 import type { TranslationKey } from "../i18n/translations";
 import { useAppDispatch, useAppSelector, useT } from "../store";
 import { clearPasswordState, resetPassword } from "../store/passwordSlice";
+import resetHero from "../assets/reset.png";
 
 interface Errors {
   password?: string;
@@ -44,7 +45,7 @@ export default function ResetPasswordPage() {
       : undefined;
 
   return (
-    <AuthLayout image={RESET_HERO_IMAGE}>
+    <AuthLayout image={resetHero}>
       <h1 className="text-2xl font-semibold">{t("resetTitle")}</h1>
       <p className="mb-6 mt-1 text-xs text-neutral-500">{t("resetSubtitle")}</p>
 

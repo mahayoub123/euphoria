@@ -4,7 +4,7 @@ import AuthLayout from "../components/AuthLayout";
 import PasswordField from "../components/PasswordField";
 import SocialButtons from "../components/SocialButtons";
 import TextField from "../components/TextField";
-import { REGISTER_HERO_IMAGE } from "../config/images";
+import rImage from "../assets/girls.png";
 import type { TranslationKey } from "../i18n/translations";
 import { useAppDispatch, useAppSelector, useT } from "../store";
 import { clearError, register } from "../store/authSlice";
@@ -51,7 +51,7 @@ export default function RegisterPage() {
   const checkbox = "h-3.5 w-3.5 shrink-0 accent-brand";
 
   return (
-    <AuthLayout image={REGISTER_HERO_IMAGE}>
+    <AuthLayout image={rImage}>
       <h1 className="text-2xl font-semibold">{t("signUp")}</h1>
       <p className="mb-6 mt-1 text-xs text-neutral-500">
         {t("signUpSubtitle")}

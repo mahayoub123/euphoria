@@ -10,6 +10,7 @@ import type { TranslationKey } from "../i18n/translations";
 import Men from "../components/Men";
 import Women from "../components/Women";
 import Footer from "../components/Footer";
+import Feedback from "../components/Feedback";
 export default function Home() {
   const { t, lang } = useT();
   const dispatch = useAppDispatch();
@@ -49,6 +50,7 @@ export default function Home() {
           <Zone />
           <Men />
           <Women />
+          <Feedback />
           <Footer />
         </main>
       )}

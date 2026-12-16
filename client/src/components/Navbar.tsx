@@ -10,8 +10,6 @@ const links: { to: string; key: TranslationKey }[] = [
   { to: "/shop", key: "nav.shop" },
   { to: "/men", key: "nav.men" },
   { to: "/women", key: "nav.women" },
-  { to: "/combos", key: "nav.combos" },
-  { to: "/joggers", key: "nav.joggers" },
 ];
 
 const Icon = ({ d }: { d: string }) => (

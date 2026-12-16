@@ -3,9 +3,10 @@ import cors from "cors";
 import express, { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { createHash, randomBytes, randomUUID } from "crypto";
-
 import homeRoutes from "./routes/home";
 import searchRoutes from "./routes/search";
+import productsRoutes from "./routes/products";
+import { createAccountRouter } from "./routes/account";
 
 // ==========================================
 // Configuration
@@ -63,6 +64,7 @@ app.use(express.urlencoded({ extended: true }));
 // IMPORTANT:
 // Images are handled entirely by React + Vite.
 // Express does NOT serve images or static frontend assets.
+// Product images are mapped in the frontend by product.id.
 
 // ==========================================
 // Public API Routes
@@ -70,6 +72,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/home", homeRoutes);
 app.use("/api/search", searchRoutes);
+app.use("/api/products", productsRoutes);
 
 // ==========================================
 // Helpers
@@ -268,6 +271,14 @@ app.post("/api/auth/reset-password", async (req: Request, res: Response) => {
 });
 
 // ==========================================
+// Protected Account Routes
+// Cart, Checkout, Orders, Wishlist, My info, My details
+// (JWT is required only on these paths, see routes/account.ts)
+// ==========================================
+
+app.use("/api", createAccountRouter(users));
+
+// ==========================================
 // Health Check
 // ==========================================
 
@@ -312,10 +323,10 @@ app.use((error: Error, _req: Request, res: Response, next: NextFunction) => {
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log("------------------------------------");
-  console.log("🚀 Euphoria Server Started");
-  console.log(`🌐 Local: http://localhost:${PORT}`);
-  console.log(`❤️ Health: http://localhost:${PORT}/api/health`);
-  console.log("🖼️ Images: Handled by React + Vite");
+  console.log(" Euphoria Server Started");
+  console.log(` Local: http://localhost:${PORT}`);
+  console.log(` Health: http://localhost:${PORT}/api/health`);
+  console.log(" Images: Handled by React + Vite");
   console.log("------------------------------------");
 });
 

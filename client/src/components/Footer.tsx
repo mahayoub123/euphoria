@@ -19,16 +19,13 @@ const Footer: React.FC = () => {
 
           <ul className="flex flex-wrap justify-center gap-6 text-sm md:text-base">
             <li className="font-lexend hover:text-lime-400 transition cursor-pointer">
-              <a href="#">Shop</a>
+              <a href="shop">Shop</a>
             </li>
             <li className="font-lexend hover:text-lime-400 transition cursor-pointer">
-              <a href="#">Men</a>
+              <a href="men">Men</a>
             </li>
             <li className="font-lexend hover:text-lime-400 transition cursor-pointer">
-              <a href="#">Women</a>
-            </li>
-            <li className="font-lexend hover:text-lime-400 transition cursor-pointer">
-              <a href="#">Joggers</a>
+              <a href="women">Women</a>
             </li>
           </ul>
 

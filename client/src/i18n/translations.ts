@@ -87,6 +87,7 @@ const en = {
   loginToPurchase: "Login to Purchase",
   proceedToCheckout: "Proceed to checkout to complete your purchase.",
   signInToPurchase: "You need to sign in to your account before purchasing.",
+  feedback: "Feedback",
 };
 
 const de: typeof en = {
@@ -179,6 +180,7 @@ const de: typeof en = {
   signInToPurchase:
     "Sie müssen sich bei Ihrem Konto anmelden, bevor Sie kaufen.",
   productDescription: "Produktbeschreibung",
+  feedback: "Feedback",
 };
 
 export type TranslationKey = keyof typeof en;

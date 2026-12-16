@@ -9,6 +9,10 @@ import modelsReducer from "./modelsSlice";
 import zoneReducer from "./zoneSlice";
 import menReducer from "./menSlice";
 import womenReducer from "./womenSlice";
+import feedbackSlice from "./feedbackSlice";
+import cartReducer from "./cartSlice";
+import wishlistReducer from "./wishlistSlice";
+
 export const store = configureStore({
   reducer: {
     auth,
@@ -19,6 +23,9 @@ export const store = configureStore({
     zone: zoneReducer,
     men: menReducer,
     women: womenReducer,
+    feedback: feedbackSlice,
+    cart: cartReducer,
+    wishlist: wishlistReducer,
   },
 });
 

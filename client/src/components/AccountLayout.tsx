@@ -21,7 +21,7 @@ export default function AccountLayout() {
     clearToken();
     dispatch(resetCart());
     dispatch(resetWishlist());
-    navigate("/login");
+    navigate("/");
   };
 
   return (

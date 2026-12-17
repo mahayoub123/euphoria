@@ -1,8 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
-import model1 from "../assets/W1.png";
-import model2 from "../assets/W2.png";
-import model3 from "../assets/W3.png";
-import model4 from "../assets/W4.png";
+import womenmodel1 from "../assets/W1.png";
+import womenmodel2 from "../assets/W2.png";
+import womenmodel3 from "../assets/W3.png";
+import womenmodel4 from "../assets/W4.png";
 
 export interface Women {
   id: number;
@@ -12,19 +12,19 @@ export interface Women {
 const initialState: Women[] = [
   {
     id: 1,
-    image: model1,
+    image: womenmodel1,
   },
   {
     id: 2,
-    image: model2,
+    image: womenmodel2,
   },
   {
     id: 3,
-    image: model3,
+    image: womenmodel3,
   },
   {
     id: 4,
-    image: model4,
+    image: womenmodel4,
   },
 ];
 

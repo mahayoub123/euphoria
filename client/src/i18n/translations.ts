@@ -1,3 +1,5 @@
+import { addToCart } from "../store/cartSlice";
+
 export type Lang = "en" | "de";
 
 const en = {
@@ -88,6 +90,45 @@ const en = {
   proceedToCheckout: "Proceed to checkout to complete your purchase.",
   signInToPurchase: "You need to sign in to your account before purchasing.",
   feedback: "Feedback",
+  // ---- Footer ----
+  footerContact: "Contact Us",
+  footerEmail: "hello@skillbridge.com",
+  footerPhone: "+91 91813 23 2309",
+  footerAddress: "Somewhere in the World",
+  footerCopyright:
+    "© 2026 Developed by Full-Stack Developer: Mahmoud Ayoub. All Rights Reserved",
+  footerPrivacy: "Privacy Policy",
+  footerTerms: "Terms of Service",
+  Shop: "Shop",
+  Men: "Men",
+  Women: "Women",
+  // ---- My DetailsPage ----
+  fullName: "Full Name",
+  street: "Street and Number",
+  city: "City",
+  postalCode: "Postal Code",
+  country: "Country",
+  phone: "Phone",
+
+  // ---- My InfoPage ----
+  firstName: "First Name",
+  lastName: "Last Name",
+  Username: "Username ",
+  Email: "Email",
+  birthDate: "Date of Birth",
+  Phone: "Telephone",
+  // ---- My OrdersPage ----
+  myOrders: "My Orders",
+  noOrders: "No Orders Found",
+  viewDetails: "View Details",
+
+  // ---- My WishlistPage ----
+  myWishlist: "My Wishlist",
+  noWishlist: "No Items in Wishlist",
+  addToCart: "Add to Cart",
+  remove: "Remove",
+  // ---- Logout ----
+  logout: "Logout",
 };
 
 const de: typeof en = {
@@ -181,6 +222,46 @@ const de: typeof en = {
     "Sie müssen sich bei Ihrem Konto anmelden, bevor Sie kaufen.",
   productDescription: "Produktbeschreibung",
   feedback: "Feedback",
+
+  // ---- Footer ----
+  footerContact: "Kontaktieren Sie uns",
+  footerEmail: "hello@skillbridge.com",
+  footerPhone: "+91 91813 23 2309",
+  footerAddress: "Irgendwo auf der Welt",
+  footerCopyright:
+    "© 2026 Entwickelt von Full-Stack-Entwickler: Mahmoud Ayoub. Alle Rechte vorbehalten",
+  footerPrivacy: "Datenschutzerklärung",
+  footerTerms: "Nutzungsbedingungen",
+  Shop: "Shop",
+  Men: "Herren",
+  Women: "Damen",
+  // ---- My DetailsPage ----
+  fullName: "Vollständiger Name",
+  street: "straße und Hausnummer",
+  city: "Stadt",
+  postalCode: "Postleitzahl",
+  country: "Land",
+  phone: "Telefonnummer",
+  // ---- My InfoPage ----
+  firstName: "Vorname",
+  lastName: "Nachname",
+  Username: "Benutzername",
+  Email: "Email",
+  birthDate: "Geburtsdatum",
+  Phone: "Telefonnummer",
+
+  // ---- My OrdersPage ----
+  myOrders: "Meine Bestellungen",
+  noOrders: "Keine Bestellungen gefunden",
+  viewDetails: "Details anzeigen",
+
+  // ---- My WishlistPage ----
+  myWishlist: "Meine Wunschliste",
+  noWishlist: "Keine Artikel in der Wunschliste",
+  addToCart: "In den Warenkorb legen",
+  remove: "Entfernen",
+  // ---- Logout ----
+  logout: "Abmelden",
 };
 
 export type TranslationKey = keyof typeof en;

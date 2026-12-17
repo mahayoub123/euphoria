@@ -101,6 +101,7 @@ export default function MyDetailsPage() {
               />
             </label>
           ))}
+
           <button className="rounded-lg bg-black px-6 py-2 text-white sm:col-span-2">
             {t("addAddress")}
           </button>

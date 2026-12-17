@@ -3,10 +3,12 @@ import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 import { useT } from "../store";
 import type { RootState } from "../store";
-import type { Men as MenType } from "../store/menSlice";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
-interface Product extends MenType {
+interface Product {
+  id: number;
+  image: string;
   name?: string;
   category?: string;
   price?: number;
@@ -16,24 +18,34 @@ interface Product extends MenType {
 
 const ProductDetails: React.FC = () => {
   const { t } = useT();
-  const { id } = useParams<{ id: string }>();
+  const { id, category } = useParams<{
+    id: string;
+    category: string;
+  }>();
+
   const navigate = useNavigate();
 
   const [selectedSize, setSelectedSize] = useState("M");
   const [quantity, setQuantity] = useState(1);
 
+  // Get the correct product based on its category
   const { product, isAuthenticated } = useSelector((state: RootState) => {
-    const currentState = state as RootState & {
-      auth?: { isAuthenticated?: boolean };
-    };
-
-    const products = state.men as Product[];
+    const products =
+      category === "women"
+        ? (state.women as Product[])
+        : (state.men as Product[]);
 
     return {
       product: products.find((item) => String(item.id) === id),
-      isAuthenticated: Boolean(currentState.auth?.isAuthenticated),
+      isAuthenticated: Boolean(
+        (state.auth as { isAuthenticated?: boolean })?.isAuthenticated,
+      ),
     };
   });
+
+  const isWomen = category === "women";
+
+  const shopPath = isWomen ? "/women" : "/men";
 
   const sizes = product?.sizes ?? ["S", "M", "L", "XL"];
 
@@ -54,7 +66,6 @@ const ProductDetails: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Navbar */}
       <Navbar />
 
       {!product ? (
@@ -62,7 +73,7 @@ const ProductDetails: React.FC = () => {
           <h2 className="text-2xl font-bold text-[#3C4242]">{t("notFound")}</h2>
 
           <button
-            onClick={() => navigate("/men")}
+            onClick={() => navigate(shopPath)}
             className="rounded-md bg-[#3C4242] px-6 py-3 text-white transition hover:bg-black"
           >
             {t("backToShop")}
@@ -76,7 +87,9 @@ const ProductDetails: React.FC = () => {
 
             <span className="mx-2">/</span>
 
-            <button onClick={() => navigate("/men")}>{t("men")}</button>
+            <button onClick={() => navigate(shopPath)}>
+              {isWomen ? t("women") : t("men")}
+            </button>
 
             <span className="mx-2">/</span>
 
@@ -96,7 +109,8 @@ const ProductDetails: React.FC = () => {
             {/* Product Information */}
             <div className="flex flex-col justify-center">
               <p className="mb-3 text-sm uppercase tracking-widest text-gray-500">
-                {product.category || "Men's Collection"}
+                {product.category ||
+                  (isWomen ? "Women's Collection" : "Men's Collection")}
               </p>
 
               <h1 className="mb-4 text-3xl font-bold text-[#3C4242] md:text-4xl">
@@ -196,6 +210,7 @@ const ProductDetails: React.FC = () => {
           </div>
         </main>
       )}
+      <Footer />
     </div>
   );
 };

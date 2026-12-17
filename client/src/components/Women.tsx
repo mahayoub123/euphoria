@@ -11,9 +11,8 @@ const Women: React.FC = () => {
   const navigate = useNavigate();
 
   const handleViewProduct = (id: number | string) => {
-    navigate(`/product/${id}`);
+    navigate(`/product/women/${id}`);
   };
-
   return (
     <section className="bg-[#EDEDED] text-[#3C4242] py-16 px-6 md:px-20">
       <div className="mb-12 text-center">

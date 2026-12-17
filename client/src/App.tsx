@@ -27,7 +27,7 @@ export default function App() {
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
       <Route path="/home" element={<Home />} />
-      <Route path="/product/:id" element={<ProductDetails />} />
+      <Route path="/product/:category/:id" element={<ProductDetails />} />
       <Route path="/men" element={<MenPage />} />
       <Route path="/women" element={<WonmenPage />} />
       <Route path="/shop" element={<ShopPage />} />

@@ -2,9 +2,6 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { api } from "../api/http";
 import type { Product } from "../types/shop";
 
-// ملاحظة: المنتجات القادمة من الباك إند لا تحتوي على صورة.
-// الصورة تُعرض في الفرونت عبر <ProductImage productId={product.id} />
-
 interface WishlistState {
   items: Product[];
   loading: boolean;

@@ -1,10 +1,9 @@
 # Euphoria Auth (React + Redux + Tailwind + TS / Node + Express)
 
-## تشغيل الباك إند
-cd server && npm install && npm run dev      # http://localhost:5000
+## Back- End Running
 
-## تشغيل الفرونت إند
-cd client && npm install && npm run dev      # http://localhost:5173
+cd server && npm install && npm run dev # http://localhost:5000
 
-## الصور
-ضعها في client/src/assets ثم عدّل client/src/config/images.ts
+# Front- End Running
+
+cd client && npm install && npm run dev # http://localhost:5173

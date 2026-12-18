@@ -4,7 +4,6 @@ import { Response, Router } from "express";
 import { products } from "../data/products";
 import { AuthedRequest, requireAuth } from "../middleware/auth";
 
-// نوع بسيط متوافق مع StoredUser في index.ts
 interface UserRef {
   id: string;
   username: string;

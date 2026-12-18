@@ -1,6 +1,5 @@
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:5000";
 
-// عدّل هنا فقط إن كان التوكن محفوظاً بطريقة مختلفة
 export const getToken = () => localStorage.getItem("token");
 export const clearToken = () => localStorage.removeItem("token");
 

@@ -6,7 +6,6 @@ import heroImage1 from "../assets/Home.png";
 import heroImage2 from "../assets/High.png";
 import heroImage3 from "../assets/Hero.png";
 
-// الصور المحلية الخاصة بكل شريحة
 const slideImages: Record<string, string> = {
   "1": heroImage1,
   "2": heroImage2,

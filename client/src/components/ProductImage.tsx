@@ -1,5 +1,3 @@
-// ضع هنا صور المنتجات بنفسك، المفتاح = product.image من الباك إند
-// مثال: import p1 from "../assets/products/p1.jpg";  ثم  p1,
 export const PRODUCT_IMAGES: Record<string, string> = {};
 
 interface Props {
@@ -17,7 +15,6 @@ export default function ProductImage({ imageKey, alt, className = "" }: Props) {
         className={`flex items-center justify-center bg-gray-100 text-xs text-gray-400 ${className}`}
         aria-label={alt}
       >
-        {/* IMAGE PLACEHOLDER: {imageKey} */}
         {imageKey}
       </div>
     );

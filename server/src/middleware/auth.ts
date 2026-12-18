@@ -1,7 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 
-// يجب أن تكون نفس القيمة المستخدمة في index.ts
 const JWT_SECRET = process.env.JWT_SECRET || "change-me-in-production";
 
 export interface AuthedRequest extends Request {

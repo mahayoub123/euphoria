@@ -32,7 +32,6 @@ export default function ShopPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loggedIn, dispatch]);
 
-  // الشراء والمفضلة تتطلب تسجيل الدخول
   const requireLogin = () => {
     navigate("/login", { state: { from: location.pathname } });
   };

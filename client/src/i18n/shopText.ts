@@ -176,7 +176,6 @@ export const useShopT = () => {
     local.en[key] ??
     key;
 
-  // يحوّل كود الخطأ القادم من الباك إند إلى نص مترجم
   const tErr = (code: string): string => {
     const key = `err.${code}`;
     return (
